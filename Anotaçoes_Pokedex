@@ -1,16 +1,14 @@
-Iniciar Server local : 
-Para termos um server local na nossa maquina para fazermos alguns testes nos instalamos a biblioteca de http 
+Iniciar Server local :
+Para termos um server local na nossa maquina para fazermos alguns testes nos instalamos a biblioteca de http
 Codigo usado para instalar o Codigo: npm install -g http-server
-Codigo para ativar o HTTP : "http-server.cmd ./" Dentro da pasta que tem os arquivos que você vai querer executar 
+Codigo para ativar o HTTP : "http-server.cmd ./" Dentro da pasta que tem os arquivos que você vai querer executar
 
-Normalize: 
+Normalize:
 Um sistema Css Que auxilia a não ter divergencias de Css entre Navegadores impedindo que os sites só funcionem em um navegador especifico
 Utilizaremos o Normalize Css
 
-
-
-Atribuindo funçoes a um button usando Java Script: 
- <button id="bntTeste" type="button">Teste</button>
+Atribuindo funçoes a um button usando Java Script:
+<button id="bntTeste" type="button">Teste</button>
 
     <script>
        const bntTeste = document.getElementById("bntTeste")
@@ -19,3 +17,75 @@ Atribuindo funçoes a um button usando Java Script:
        })
     </script>
 
+API: Um servidor que fornece dados para você utilizar em projetos
+
+Protocolo Http: Protocolo de solicitação de informaçoes ao servidor que praticamente todo sistema Web sendo um protocolo cliente servidor.
+
+Requição HttP :
+URL: https://pokeapi.co/ (IP e PORTA / caminho de identificação)
+request method: get/post/put/delete/patch
+
+Duas formas principais de passagens de paramentro para uma API:
+Sendo 1 :
+QueryString, Tudo que está a frente do ponto de interrogação, normalmente utilizado para especificar uma pesquisa get dentro do servidor
+Expl:
+https://www.youtube.com/results?search_query=Corrida+de+carrinho+remoto+indiano
+
+//Sendo o apos o ? as espicificaçoes de pesquisa dentro do servidor
+?search_query=Corrida+de+carrinho+remoto+indiano
+
+e outra no path(endereço) da API
+expl: https://www.youtube.com/1
+
+Response headers e requste headers:
+Areas de dados que transmitimos e recebermos informaçoes do servidor
+Normalmente por estar no header ele se referencia meta dados que normalmente são para descrever ou complementar a nossa requisição (Configuraçoes)
+
+Body: Normalmente é os dados que queremos trafegar apos uma requicição (Depende da requisição) Normalmente utilizado com Post e put,
+Normalmente utilizado para envio de dados grandes ao servidor
+
+console.log("Conseguimos");
+
+//Fazendo requicição HTTP Para utilizar A API, Usando Fetch API
+
+//Puxando a URL:
+const offset = 0;
+const limit = 20;
+const url = `https://pokeapi.co/api/v2/pokemon?offset=${offset}&limit=${limit}`;
+
+//fazendo a requicição/Interface promisse
+
+fetch(url).then(function (response) {
+console.log(response);
+})
+.catch(function(error){
+console.error(error)
+})
+.finally(function (){
+console.log('Requisição concluida')
+})
+
+//O fetch nos retorna uma promise e o then processa o sucesso de uma promisse que é a promessa de resposta
+//da requisição feita sendo assim um status de Requisição
+//catch é quando a requisição falha na comunicação com o servidor da API e informa o erro
+//finally é oque que sempre vai aparecer independente do resultado da solicitação
+//ps: por padrão o Fetch utiliza a requisição GET
+
+//aqui estamos pegando as infomaçoes que chegam da solicitação da url em response e passando para JSON
+//Assim que as informaçoes do fetch url caem na function response essas informaçoes são passadas para o then seguinte pois o
+//Atributo then quando em sequencia pega as informaçoes setadas do seu antessesor os seja o segundo then está pegando o body já convertido
+fetch(url)
+.then((response) => {
+return response.json();
+})
+.then((jsonBody) => console.log(jsonBody))
+.catch(function (error) {
+console.error(error);
+});
+
+Muiiitaaaa INFORMAÇÂO FOI ADICIONADA AO CODIGO
+QUero seguir com as atualizaçoes:
+
+- Barra de pesquisa
+- Visualização Detalhada de cada Pokemon
+- otimização de desktop e Celular

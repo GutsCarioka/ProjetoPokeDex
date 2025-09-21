@@ -11,6 +11,7 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
+
     <!-- Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,29 +19,30 @@
       href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Raleway:wght@800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Conexão com os Css -->
     <link rel="stylesheet" href="./Assets/Css/Global.css" />
+    <link rel="stylesheet" href="Assets/Css/Pokedex.css" />
+
     <title>Pokedex</title>
   </head>
   <body>
     <section class="content">
       <h1>Pokedex</h1>
 
-      <ol class="pokemons">
-        <li class="pokemon">
-          <span class="number">#001</span>
-          <span class="name">Bulbasaur</span>
-          <div class="detail">
-            <ol class="types">
-              <li class="type">Grass</li>
-              <li class="type">Poison</li>
-            </ol>
-            <img
-              src="./Assets/Imagens Temporarias/bulbasaur.jpeg"
-              alt="Bulbasaur"
-            />
-          </div>
-        </li>
+      <ol id="pokemonList" class="pokemons">
+        <!-- Pokemons are here  -->
+      </ol>
+      <div class="pagination">
+           <button id="loadMoreButton" type="button">
+                Load More
+          </button>
 
-      
+      </div>
+      <!-- Java Script -->
+      <script src="./Assets/js/pokemon-models.js"></script>
+      <script src="./Assets/js/poke-api.js"></script>
+      <script src="./Assets/js/main.js"></script>
+    </section>
   </body>
 </html>
